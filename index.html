@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill-mitra — Hire Trusted Skilled Workers Near You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8610A;
+    --orange-light: #FFF3EB;
+    --orange-dark: #C04D05;
+    --blue: #1A4FA0;
+    --blue-light: #EBF1FF;
+    --green: #0E7A3D;
+    --green-light: #E8F7EE;
+    --text: #1C1A17;
+    --text-2: #5A5651;
+    --text-3: #9B9591;
+    --bg: #FAFAF8;
+    --bg-2: #F3F2EE;
+    --white: #FFFFFF;
+    --border: #E5E3DC;
+    --radius: 14px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Hind', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Baloo 2', cursive; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; color: var(--orange); letter-spacing: -0.5px; text-decoration: none; }
+  .logo span { color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { text-decoration: none; color: var(--text-2); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta { display: flex; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 10px; font-family: 'Hind', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+  .btn-primary { background: var(--orange); color: white; }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,97,10,0.3); }
+  .btn-lg { padding: 14px 32px; font-size: 1rem; border-radius: 12px; }
+  .btn-blue { background: var(--blue); color: white; }
+  .btn-blue:hover { background: #153d80; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #FFF8F3 0%, #FFFDF8 50%, #F0F4FF 100%);
+    padding: 80px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,97,10,0.08) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--orange-light); border: 1px solid rgba(232,97,10,0.2); color: var(--orange-dark); padding: 6px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 20px; }
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; color: var(--text); margin-bottom: 18px; }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p { font-size: 1.1rem; color: var(--text-2); line-height: 1.7; margin-bottom: 32px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+  .hero-trust { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-2); font-weight: 500; }
+  .trust-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .trust-icon.green { background: var(--green-light); }
+  .trust-icon.blue { background: var(--blue-light); }
+  .trust-icon.orange { background: var(--orange-light); }
+
+  /* Hero visual side */
+  .hero-visual { position: relative; }
+  .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat-card {
+    background: white; border-radius: var(--radius); padding: 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    text-align: center; transition: transform 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-card .num { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--orange); }
+  .stat-card .label { font-size: 0.82rem; color: var(--text-2); margin-top: 2px; }
+  .stat-card.big { grid-column: 1/-1; background: var(--orange); }
+  .stat-card.big .num, .stat-card.big .label { color: white; }
+
+  /* ── SEARCH BAR ── */
+  .search-section { background: white; border-bottom: 1px solid var(--border); padding: 20px 5%; }
+  .search-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; }
+  .search-group { flex: 1; min-width: 150px; display: flex; flex-direction: column; gap: 4px; }
+  .search-group label { font-size: 0.75rem; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; }
+  .search-group select, .search-group input {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    font-family: 'Hind', sans-serif; font-size: 0.95rem; color: var(--text);
+    background: var(--bg); outline: none; transition: border-color 0.2s;
+  }
+  .search-group select:focus, .search-group input:focus { border-color: var(--orange); }
+
+  /* ── SECTION TITLES ── */
+  .section { padding: 60px 5%; }
+  .section-title { text-align: center; margin-bottom: 40px; }
+  .section-title h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--text); }
+  .section-title p { color: var(--text-2); margin-top: 8px; font-size: 1rem; }
+  .section-title .pill { display: inline-block; background: var(--orange-light); color: var(--orange-dark); padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+
+  /* ── SKILL CATEGORIES ── */
+  .categories { background: white; }
+  .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; max-width: 1100px; margin: 0 auto; }
+  .cat-card {
+    background: var(--bg); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 20px 10px; text-align: center; cursor: pointer;
+    transition: all 0.25s; text-decoration: none; color: var(--text);
+  }
+  .cat-card:hover, .cat-card.active { background: var(--orange-light); border-color: var(--orange); }
+  .cat-card:hover .cat-icon, .cat-card.active .cat-icon { transform: scale(1.1); }
+  .cat-icon { font-size: 2rem; margin-bottom: 8px; display: block; transition: transform 0.2s; }
+  .cat-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+
+  /* ── WORKER CARDS ── */
+  .workers-section { background: var(--bg-2); }
+  .workers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .worker-card {
+    background: white; border-radius: 16px; border: 1px solid var(--border);
+    overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s;
+  }
+  .worker-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .worker-card-top { padding: 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .avatar { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; flex-shrink: 0; color: white; }
+  .avatar-orange { background: linear-gradient(135deg, #E8610A, #F59B44); }
+  .avatar-blue { background: linear-gradient(135deg, #1A4FA0, #4A7FD4); }
+  .avatar-green { background: linear-gradient(135deg, #0E7A3D, #27AE60); }
+  .avatar-purple { background: linear-gradient(135deg, #6C3DA8, #9B59B6); }
+  .worker-info { flex: 1; }
+  .worker-name { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .worker-skill { font-size: 0.85rem; color: var(--orange); font-weight: 600; margin-top: 2px; }
+  .worker-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .meta-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--text-2); background: var(--bg); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; }
+  .badge-verified { display: inline-flex; align-items: center; gap: 4px; background: var(--green-light); color: var(--green); border: 1px solid rgba(14,122,61,0.2); padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+  .badge-available { background: var(--green-light); color: var(--green); }
+  .badge-busy { background: #FFF3E0; color: #E65100; }
+  .stars { color: #F59B44; font-size: 0.85rem; }
+  .rating-text { font-size: 0.82rem; color: var(--text-2); margin-left: 4px; }
+  .worker-card-bottom { padding: 14px 20px; background: var(--bg); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .rate { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1rem; color: var(--text); }
+  .rate span { font-size: 0.75rem; font-weight: 400; color: var(--text-3); font-family: 'Hind', sans-serif; }
+  .card-actions { display: flex; gap: 8px; }
+  .btn-sm { padding: 7px 14px; font-size: 0.82rem; border-radius: 8px; }
+  .btn-whatsapp { background: #25D366; color: white; }
+  .btn-whatsapp:hover { background: #1ea856; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: white; }
+  .steps-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+  .tab-btn { padding: 10px 24px; border-radius: 10px; font-family: 'Hind', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--text-2); transition: all 0.2s; }
+  .tab-btn.active { background: var(--orange); border-color: var(--orange); color: white; }
+  .steps-content { display: none; }
+  .steps-content.active { display: flex; flex-direction: column; gap: 20px; max-width: 700px; margin: 0 auto; }
+  .step { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: white; font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-text h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .step-text p { font-size: 0.88rem; color: var(--text-2); line-height: 1.5; }
+
+  /* ── JOBS ── */
+  .jobs-section { background: var(--bg-2); }
+  .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .job-card { background: white; border-radius: 16px; padding: 22px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: all 0.3s; }
+  .job-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .job-skill-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-light); color: var(--blue); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+  .job-title { font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .job-desc { font-size: 0.88rem; color: var(--text-2); line-height: 1.55; margin-bottom: 14px; }
+  .job-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .job-tag { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: var(--text-2); }
+  .job-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+  .job-budget { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.05rem; color: var(--green); }
+  .job-poster { font-size: 0.8rem; color: var(--text-3); }
+
+  /* ── POST JOB FORM ── */
+  .post-section { background: white; }
+  .form-card { max-width: 700px; margin: 0 auto; background: white; border-radius: 20px; border: 1.5px solid var(--border); padding: 40px; box-shadow: var(--shadow-lg); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px;
+    font-family: 'Hind', sans-serif; font-size: 0.95rem; color: var(--text);
+    background: var(--bg); outline: none; transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-msg { padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; display: none; margin-top: 12px; }
+  .form-msg.success { background: var(--green-light); color: var(--green); border: 1px solid rgba(14,122,61,0.2); display: block; }
+  .form-msg.error { background: #FFEEEE; color: #B91C1C; border: 1px solid rgba(185,28,28,0.2); display: block; }
+
+  /* ── REGISTER MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 20px; padding: 36px; max-width: 460px; width: 100%; position: relative; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: none; cursor: pointer; font-size: 1.1rem; color: var(--text-2); display: flex; align-items: center; justify-content: center; }
+  .modal-close:hover { background: var(--border); }
+  .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .role-card { padding: 16px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .role-card:hover { border-color: var(--orange); background: var(--orange-light); }
+  .role-card.selected { border-color: var(--orange); background: var(--orange-light); }
+  .role-card .role-icon { font-size: 2rem; margin-bottom: 8px; }
+  .role-card .role-name { font-weight: 700; font-size: 0.95rem; }
+  .role-card .role-desc { font-size: 0.78rem; color: var(--text-2); margin-top: 4px; }
+
+  /* ── STATS BANNER ── */
+  .stats-banner { background: var(--orange); padding: 50px 5%; }
+  .stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .stat-item .num { font-family: 'Baloo 2', cursive; font-size: 2.5rem; font-weight: 800; color: white; }
+  .stat-item .label { color: rgba(255,255,255,0.8); font-size: 0.88rem; margin-top: 4px; }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: white; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .review-card { background: var(--bg); border-radius: 16px; padding: 22px; border: 1px solid var(--border); }
+  .review-text { font-size: 0.92rem; color: var(--text); line-height: 1.6; font-style: italic; margin-bottom: 14px; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-author .avatar { width: 36px; height: 36px; font-size: 0.85rem; }
+  .review-author .name { font-weight: 600; font-size: 0.88rem; }
+  .review-author .info { font-size: 0.78rem; color: var(--text-3); }
+
+  /* ── CITIES ── */
+  .cities-section { background: var(--bg-2); }
+  .cities-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 800px; margin: 0 auto; }
+  .city-pill { padding: 10px 22px; background: white; border: 1.5px solid var(--border); border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .city-pill:hover, .city-pill.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+  /* ── FOOTER ── */
+  footer { background: #1C1A17; color: rgba(255,255,255,0.7); padding: 50px 5% 30px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .logo { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.6; color: rgba(255,255,255,0.5); }
+  .footer-col h4 { font-family: 'Baloo 2', cursive; color: white; font-size: 1rem; margin-bottom: 14px; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.3); }
+
+  /* ── ALERT TOAST ── */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: white; padding: 14px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 500; z-index: 999; transform: translateY(100px); opacity: 0; transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 320px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { background: var(--green); }
+  .toast.error { background: #B91C1C; }
+
+  /* ── LOADING ── */
+  .loading { text-align: center; padding: 40px; color: var(--text-3); }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--orange); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to{ transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-cta .btn-outline { display: none; }
+    .hero { padding: 50px 5% 40px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .form-card { padding: 24px; }
+  }
+  .mobile-menu { display: none; position: fixed; inset: 0; background: white; z-index: 150; flex-direction: column; padding: 80px 5% 40px; gap: 20px; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 1.3rem; font-weight: 600; color: var(--text); text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--border); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">skill<span>mitra</span></a>
+  <div class="nav-links">
+    <a href="#workers" onclick="scrollToSection('workers')">Find Workers</a>
+    <a href="#jobs" onclick="scrollToSection('jobs')">Browse Jobs</a>
+    <a href="#how" onclick="scrollToSection('how')">How It Works</a>
+    <a href="#post" onclick="scrollToSection('post')">Post a Job</a>
+  </div>
+  <div class="nav-cta">
+    <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+    <button class="btn btn-primary" onclick="openModal('register')">Join Free</button>
+  </div>
+  <div class="hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="closeMobileMenu()">🔍 Find Workers</a>
+  <a href="#" onclick="closeMobileMenu()">💼 Browse Jobs</a>
+  <a href="#" onclick="closeMobileMenu()">❓ How It Works</a>
+  <a href="#" onclick="closeMobileMenu()">📋 Post a Job</a>
+  <button class="btn btn-primary btn-lg" style="margin-top:10px" onclick="openModal('register');closeMobileMenu()">Join Free</button>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> India's #1 Skilled Worker Platform</div>
+      <h1>Hire Trusted <em>Painters, Plumbers</em> & Electricians Near You</h1>
+      <p>Connect with verified, experienced skilled workers in your city. Fast, safe, and affordable. No middlemen.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="scrollToSection('workers')">🔍 Find Workers</button>
+        <button class="btn btn-blue btn-lg" onclick="scrollToSection('post')">📋 Post a Job</button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="trust-icon green">✓</div> Verified Workers</div>
+        <div class="trust-item"><div class="trust-icon blue">⭐</div> Rated & Reviewed</div>
+        <div class="trust-item"><div class="trust-icon orange">📱</div> WhatsApp Contact</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="num" id="stat-workers">500+</div>
+          <div class="label">Skilled Workers</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-cities">20+</div>
+          <div class="label">Cities Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">98%</div>
+          <div class="label">Happy Hirers</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">4.8★</div>
+          <div class="label">Avg Rating</div>
+        </div>
+        <div class="stat-card big">
+          <div class="num">10,000+</div>
+          <div class="label">🏗️ Jobs Completed Successfully</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH BAR -->
+<div class="search-section">
+  <div class="search-inner">
+    <div class="search-group">
+      <label>Skill / Trade</label>
+      <select id="filterSkill" onchange="filterWorkers()">
+        <option value="all">All Skills</option>
+        <option value="Electrician">Electrician</option>
+        <option value="Painter">Painter</option>
+        <option value="Plumber">Plumber</option>
+        <option value="Carpenter">Carpenter</option>
+        <option value="Welder">Welder</option>
+        <option value="Mason">Mason / Raj Mistri</option>
+        <option value="AC Technician">AC Technician</option>
+        <option value="CCTV Installer">CCTV Installer</option>
+        <option value="Driver">Driver</option>
+        <option value="Helper">Helper</option>
+      </select>
+    </div>
+    <div class="search-group">
+      <label>City</label>
+      <select id="filterCity" onchange="filterWorkers()">
+        <option value="all">All Cities</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Pune">Pune</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Noida">Noida</option>
+      </select>
+    </div>
+    <div class="search-group">
+      <label>Availability</label>
+      <select id="filterAvail" onchange="filterWorkers()">
+        <option value="all">Any Availability</option>
+        <option value="true">Available Now</option>
+      </select>
+    </div>
+    <div style="display:flex;align-items:flex-end">
+      <button class="btn btn-primary" onclick="filterWorkers()">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- SKILL CATEGORIES -->
+<section class="section categories" id="categories">
+  <div class="section-title">
+    <div class="pill">Browse by Trade</div>
+    <h2>Find Any Skilled Worker</h2>
+    <p>12+ trade categories with verified professionals across India</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterBySkill('Electrician')"><span class="cat-icon">⚡</span><span class="cat-name">Electrician</span></div>
+    <div class="cat-card" onclick="filterBySkill('Painter')"><span class="cat-icon">🎨</span><span class="cat-name">Painter</span></div>
+    <div class="cat-card" onclick="filterBySkill('Plumber')"><span class="cat-icon">🔧</span><span class="cat-name">Plumber</span></div>
+    <div class="cat-card" onclick="filterBySkill('Carpenter')"><span class="cat-icon">🪚</span><span class="cat-name">Carpenter</span></div>
+    <div class="cat-card" onclick="filterBySkill('Welder')"><span class="cat-icon">🔥</span><span class="cat-name">Welder</span></div>
+    <div class="cat-card" onclick="filterBySkill('Mason')"><span class="cat-icon">🧱</span><span class="cat-name">Mason</span></div>
+    <div class="cat-card" onclick="filterBySkill('AC Technician')"><span class="cat-icon">❄️</span><span class="cat-name">AC Technician</span></div>
+    <div class="cat-card" onclick="filterBySkill('CCTV Installer')"><span class="cat-icon">📷</span><span class="cat-name">CCTV Installer</span></div>
+    <div class="cat-card" onclick="filterBySkill('Driver')"><span class="cat-icon">🚗</span><span class="cat-name">Driver</span></div>
+    <div class="cat-card" onclick="filterBySkill('Helper')"><span class="cat-icon">🙌</span><span class="cat-name">Helper</span></div>
+    <div class="cat-card" onclick="filterBySkill('Tile Worker')"><span class="cat-icon">🪟</span><span class="cat-name">Tile Worker</span></div>
+    <div class="cat-card" onclick="filterBySkill('all')"><span class="cat-icon">🔍</span><span class="cat-name">View All</span></div>
+  </div>
+</section>
+
+<!-- WORKERS LISTING -->
+<section class="section workers-section" id="workers">
+  <div class="section-title">
+    <div class="pill">Verified Professionals</div>
+    <h2>Available Workers Near You</h2>
+    <p>Browse trusted workers with verified skills, ratings, and work photos</p>
+  </div>
+  <div class="workers-grid" id="workersGrid">
+    <div class="loading"><div class="spinner"></div><p>Loading workers...</p></div>
+  </div>
+  <div style="text-align:center;margin-top:30px">
+    <button class="btn btn-outline btn-lg" onclick="loadAllWorkers()">View All Workers →</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-title">
+    <div class="pill">Simple Process</div>
+    <h2>How skill mitra Works</h2>
+    <p>Get connected with the right worker in 3 simple steps</p>
+  </div>
+  <div class="steps-tabs">
+    <button class="tab-btn active" onclick="switchTab('hirer')">🏠 I'm a Hirer</button>
+    <button class="tab-btn" onclick="switchTab('worker')">👷 I'm a Worker</button>
+  </div>
+  <div class="steps-content active" id="tab-hirer">
+    <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Search & Filter</h4><p>Search workers by skill (electrician, painter, etc.) and your city. Use filters to find available workers instantly.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><h4>View Profile & Portfolio</h4><p>Check the worker's rating, experience, work photos, and verified badge. Read reviews from other hirers.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Contact via WhatsApp or Call</h4><p>Directly contact the worker via WhatsApp or phone call. No middlemen. Discuss requirements and hire!</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Rate & Review</h4><p>After the work is done, leave a rating and review to help future hirers make informed decisions.</p></div></div>
+  </div>
+  <div class="steps-content" id="tab-worker">
+    <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Create Your Profile</h4><p>Register for free and create your professional profile. Add your skill, experience, city, and daily rate.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Upload Work Photos</h4><p>Add photos of your previous work. Great photos = more trust = more jobs. Show what you can do!</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Get Verified Badge</h4><p>Complete your profile and get verified by KaamSetu. Verified workers get 3x more job inquiries.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Get Hired & Earn More</h4><p>Hirers will contact you directly. Build your reputation through great work and positive reviews.</p></div></div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="num">500+</div><div class="label">Skilled Workers</div></div>
+    <div class="stat-item"><div class="num">1,200+</div><div class="label">Jobs Posted</div></div>
+    <div class="stat-item"><div class="num">20+</div><div class="label">Cities Covered</div></div>
+    <div class="stat-item"><div class="num">4.8★</div><div class="label">Average Rating</div></div>
+  </div>
+</div>
+
+<!-- JOBS LISTING -->
+<section class="section jobs-section" id="jobs">
+  <div class="section-title">
+    <div class="pill">Latest Opportunities</div>
+    <h2>Open Job Posts</h2>
+    <p>Browse jobs posted by contractors, builders and homeowners</p>
+  </div>
+  <div class="jobs-grid" id="jobsGrid">
+    <div class="loading"><div class="spinner"></div><p>Loading jobs...</p></div>
+  </div>
+</section>
+
+<!-- POST A JOB -->
+<section class="section post-section" id="post">
+  <div class="section-title">
+    <div class="pill">Hire Today</div>
+    <h2>Post a Job</h2>
+    <p>Describe your requirement and let skilled workers come to you</p>
+  </div>
+  <div class="form-card">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Job Title *</label>
+        <input type="text" id="jobTitle" placeholder="e.g. Electrician needed for house wiring in Delhi">
+      </div>
+      <div class="form-group">
+        <label>Skill Required *</label>
+        <select id="jobSkill">
+          <option value="">Select Skill</option>
+          <option>Electrician</option><option>Painter</option><option>Plumber</option>
+          <option>Carpenter</option><option>Welder</option><option>Mason</option>
+          <option>AC Technician</option><option>CCTV Installer</option><option>Driver</option><option>Helper</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City *</label>
+        <select id="jobCity">
+          <option value="">Select City</option>
+          <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+          <option>Pune</option><option>Hyderabad</option><option>Chennai</option>
+          <option>Kolkata</option><option>Noida</option><option>Gurugram</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Budget (₹) *</label>
+        <input type="number" id="jobBudget" placeholder="e.g. 5000">
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <input type="text" id="jobDuration" placeholder="e.g. 2 days, 1 week">
+      </div>
+      <div class="form-group full">
+        <label>Job Description *</label>
+        <textarea id="jobDesc" placeholder="Describe the work in detail. Include scope, location details, and any special requirements..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="jobPoster" placeholder="Contractor / Owner name">
+      </div>
+      <div class="form-group">
+        <label>Phone (optional)</label>
+        <input type="tel" id="jobPhone" placeholder="10-digit mobile number">
+      </div>
+    </div>
+    <div id="jobFormMsg" class="form-msg"></div>
+    <div style="margin-top:24px;text-align:center">
+      <button class="btn btn-primary btn-lg" onclick="postJob()" style="min-width:200px">📋 Post Job Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section">
+  <div class="section-title">
+    <div class="pill">Real Stories</div>
+    <h2>What Our Users Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Found a brilliant electrician through KaamSetu in just 2 hours! The profile and ratings made it easy to choose. Highly recommended."</p>
+      <div class="review-author"><div class="avatar avatar-blue">RG</div><div><div class="name">Rahul Gupta</div><div class="info">Homeowner, Delhi</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"As a painter, I've been getting 3-4 job inquiries every week since joining KaamSetu. My income has doubled. This platform is a blessing."</p>
+      <div class="review-author"><div class="avatar avatar-orange">SK</div><div><div class="name">Suresh Kumar</div><div class="info">Professional Painter, Mumbai</div></div></div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"We needed 5 workers for a construction site urgently. KaamSetu helped us find verified masons and carpenters the same day. Excellent service!"</p>
+      <div class="review-author"><div class="avatar avatar-green">PB</div><div><div class="name">Priya Builders</div><div class="info">Construction Contractor, Pune</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="section cities-section">
+  <div class="section-title">
+    <div class="pill">Expanding Fast</div>
+    <h2>Cities We Cover</h2>
+    <p>Available in 20+ cities across India and growing</p>
+  </div>
+  <div class="cities-grid">
+    <div class="city-pill active">Delhi</div>
+    <div class="city-pill">Mumbai</div>
+    <div class="city-pill">Bangalore</div>
+    <div class="city-pill">Pune</div>
+    <div class="city-pill">Hyderabad</div>
+    <div class="city-pill">Chennai</div>
+    <div class="city-pill">Kolkata</div>
+    <div class="city-pill">Noida</div>
+    <div class="city-pill">Gurugram</div>
+    <div class="city-pill">Ahmedabad</div>
+    <div class="city-pill">Jaipur</div>
+    <div class="city-pill">Lucknow</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Kaam<span style="color:rgba(255,255,255,0.6)">Setu</span></a>
+        <p>India's trusted platform to hire verified skilled workers — from painters to plumbers — in your city, in minutes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>For Hirers</h4>
+        <a href="#">Find Workers</a>
+        <a href="#">Post a Job</a>
+        <a href="#">Browse by City</a>
+        <a href="#">How It Works</a>
+      </div>
+      <div class="footer-col">
+        <h4>For Workers</h4>
+        <a href="#">Create Profile</a>
+        <a href="#">Browse Jobs</a>
+        <a href="#">Get Verified</a>
+        <a href="#">Worker App</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 skill mitra. Made with ❤️ in India.</p>
+      <p>📞 Support: 1800-skill-mitra| WhatsApp: +91 7398752531</p>
+    </div>
+  </div>
+</footer>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 style="font-size:1.5rem;margin-bottom:4px" id="modalTitle">Join skill-mitra Free</h2>
+    <p style="color:var(--text-2);font-size:0.88rem" id="modalSubtitle">Create your account and get started</p>
+    <div class="role-selector" id="roleSelector">
+      <div class="role-card" onclick="selectRole('hirer')" id="role-hirer">
+        <div class="role-icon">🏠</div>
+        <div class="role-name">I'm a Hirer</div>
+        <div class="role-desc">Find & hire workers</div>
+      </div>
+      <div class="role-card" onclick="selectRole('worker')" id="role-worker">
+        <div class="role-icon">👷</div>
+        <div class="role-name">I'm a Worker</div>
+        <div class="role-desc">Find work & get hired</div>
+      </div>
+    </div>
+    <div id="registerForm" style="display:none">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="regName" placeholder="Your name"></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="regEmail" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="10-digit mobile number"></div>
+        <div class="form-group"><label>City *</label>
+          <select id="regCity">
+            <option value="">Select City</option>
+            <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+            <option>Pune</option><option>Hyderabad</option><option>Chennai</option>
+          </select>
+        </div>
+        <div id="workerFields" style="display:none">
+          <div class="form-group" style="margin-bottom:14px"><label>Primary Skill *</label>
+            <select id="regSkill">
+              <option value="">Select your skill</option>
+              <option>Electrician</option><option>Painter</option><option>Plumber</option>
+              <option>Carpenter</option><option>Welder</option><option>Mason</option>
+              <option>AC Technician</option><option>CCTV Installer</option>
+            </select>
+          </div>
+        </div>
+        <div id="regMsg" class="form-msg"></div>
+        <button class="btn btn-primary btn-lg" onclick="submitRegistration()">Create Account →</button>
+        <p style="text-align:center;font-size:0.8rem;color:var(--text-3)">By joining you agree to our Terms of Service</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '';
+let selectedRole = null;
+let currentWorkers = [];
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  loadWorkers();
+  loadJobs();
+  setupReveal();
+});
+
+// ── API HELPERS ──
+async function apiFetch(url, options = {}) {
+  const res = await fetch(API + url, { headers: { 'Content-Type': 'application/json' }, ...options });
+  return res.json();
+}
+
+// ── LOAD WORKERS ──
+async function loadWorkers(skill = 'all', city = 'all', avail = 'all') {
+  const grid = document.getElementById('workersGrid');
+  grid.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading workers...</p></div>';
+  try {
+    let url = '/api/workers?';
+    if (skill !== 'all') url += `skill=${skill}&`;
+    if (city !== 'all') url += `city=${city}&`;
+    if (avail === 'true') url += `available=true`;
+    const data = await apiFetch(url);
+    currentWorkers = data.data || [];
+    renderWorkers(currentWorkers);
+  } catch (e) {
+    grid.innerHTML = '<div class="loading"><p>Could not load workers. Make sure the server is running.</p></div>';
+  }
+}
+
+function renderWorkers(workers) {
+  const grid = document.getElementById('workersGrid');
+  if (!workers.length) {
+    grid.innerHTML = '<div class="loading"><p>No workers found. Try different filters.</p></div>';
+    return;
+  }
+  const avatarColors = ['avatar-orange','avatar-blue','avatar-green','avatar-purple'];
+  grid.innerHTML = workers.map((w, i) => `
+    <div class="worker-card reveal">
+      <div class="worker-card-top">
+        <div class="avatar ${avatarColors[i % 4]}">${w.name.charAt(0)}</div>
+        <div class="worker-info">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="worker-name">${w.name}</span>
+            ${w.verified ? '<span class="badge-verified">✓ Verified</span>' : ''}
+          </div>
+          <div class="worker-skill">${w.skill}</div>
+          <div class="worker-meta">
+            <span class="meta-tag">📍 ${w.city}</span>
+            <span class="meta-tag">⏱ ${w.experience}y exp</span>
+            <span class="meta-tag badge-${w.available ? 'available' : 'busy'}">${w.available ? '🟢 Available' : '🔴 Busy'}</span>
+          </div>
+          <div style="margin-top:8px">
+            <span class="stars">${'★'.repeat(Math.floor(w.rating))}${'☆'.repeat(5 - Math.floor(w.rating))}</span>
+            <span class="rating-text">${w.rating} (${w.reviews} reviews)</span>
+          </div>
+        </div>
+      </div>
+      <div class="worker-card-bottom">
+        <div class="rate">₹${w.dailyRate.toLocaleString()} <span>/ day</span></div>
+        <div class="card-actions">
+          <a href="https://wa.me/91${w.phone}?text=Hi, I found your profile on KaamSetu. I need a ${w.skill}." 
+             target="_blank" class="btn btn-sm btn-whatsapp">💬 WhatsApp</a>
+          <button class="btn btn-sm btn-primary" onclick="showWorkerDetail(${w.id})">View</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  // Trigger reveal animation
+  setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 50);
+}
+
+async function showWorkerDetail(id) {
+  const worker = currentWorkers.find(w => w.id === id);
+  if (!worker) return;
+  showToast(`📱 Contacting ${worker.name} — opening WhatsApp...`, 'success');
+  setTimeout(() => {
+    window.open(`https://wa.me/91${worker.phone}?text=Hi ${worker.name}, I found your profile on KaamSetu. I need a ${worker.skill} in ${worker.city}.`, '_blank');
+  }, 500);
+}
+
+// ── LOAD JOBS ──
+async function loadJobs() {
+  const grid = document.getElementById('jobsGrid');
+  try {
+    const data = await apiFetch('/api/jobs');
+    const jobs = data.data || [];
+    if (!jobs.length) { grid.innerHTML = '<div class="loading"><p>No jobs posted yet.</p></div>'; return; }
+    grid.innerHTML = jobs.map(j => `
+      <div class="job-card reveal">
+        <div class="job-skill-badge">🔨 ${j.skill}</div>
+        <div class="job-title">${j.title}</div>
+        <p class="job-desc">${j.description}</p>
+        <div class="job-meta">
+          <span class="job-tag">📍 ${j.city}</span>
+          <span class="job-tag">⏱ ${j.duration}</span>
+          <span class="job-tag">📅 ${j.date}</span>
+        </div>
+        <div class="job-footer">
+          <div class="job-budget">₹${Number(j.budget).toLocaleString()}</div>
+          <div>
+            <div class="job-poster">By ${j.postedBy}</div>
+            <button class="btn btn-sm btn-primary" onclick="applyJob('${j.title}')">Apply Now</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')), 50);
+  } catch (e) {
+    grid.innerHTML = '<div class="loading"><p>Could not load jobs.</p></div>';
+  }
+}
+
+function applyJob(title) {
+  showToast(`Application sent for: "${title}"`, 'success');
+}
+
+// ── FILTERS ──
+function filterWorkers() {
+  const skill = document.getElementById('filterSkill').value;
+  const city = document.getElementById('filterCity').value;
+  const avail = document.getElementById('filterAvail').value;
+  loadWorkers(skill, city, avail);
+  scrollToSection('workers');
+}
+
+function filterBySkill(skill) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('filterSkill').value = skill;
+  filterWorkers();
+}
+
+function loadAllWorkers() {
+  document.getElementById('filterSkill').value = 'all';
+  document.getElementById('filterCity').value = 'all';
+  document.getElementById('filterAvail').value = 'all';
+  filterWorkers();
+}
+
+// ── POST JOB ──
+async function postJob() {
+  const title = document.getElementById('jobTitle').value.trim();
+  const skill = document.getElementById('jobSkill').value;
+  const city = document.getElementById('jobCity').value;
+  const budget = document.getElementById('jobBudget').value;
+  const duration = document.getElementById('jobDuration').value.trim();
+  const description = document.getElementById('jobDesc').value.trim();
+  const postedBy = document.getElementById('jobPoster').value.trim();
+  const msg = document.getElementById('jobFormMsg');
+  msg.className = 'form-msg';
+
+  if (!title || !skill || !city || !budget || !description || !postedBy) {
+    msg.textContent = '⚠️ Please fill all required fields.';
+    msg.classList.add('error');
+    return;
+  }
+
+  try {
+    const data = await apiFetch('/api/jobs', {
+      method: 'POST',
+      body: JSON.stringify({ title, skill, city, budget: Number(budget), duration, description, postedBy })
+    });
+    if (data.success) {
+      msg.textContent = '✅ Job posted successfully! Workers will contact you soon.';
+      msg.classList.add('success');
+      ['jobTitle','jobBudget','jobDuration','jobDesc','jobPoster','jobPhone'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('jobSkill').value = '';
+      document.getElementById('jobCity').value = '';
+      loadJobs();
+      showToast('Job posted successfully!', 'success');
+    }
+  } catch (e) {
+    msg.textContent = '❌ Failed to post job. Please try again.';
+    msg.classList.add('error');
+  }
+}
+
+// ── MODAL ──
+function openModal(type) {
+  document.getElementById('registerModal').classList.add('open');
+  if (type === 'login') {
+    document.getElementById('modalTitle').textContent = 'Welcome Back';
+    document.getElementById('modalSubtitle').textContent = 'Select your role to continue';
+  }
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('registerModal').classList.remove('open');
+  document.body.style.overflow = '';
+  selectedRole = null;
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('registerForm').style.display = 'none';
+  document.getElementById('roleSelector').style.display = 'grid';
+  document.getElementById('regMsg').className = 'form-msg';
+}
+function selectRole(role) {
+  selectedRole = role;
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById(`role-${role}`).classList.add('selected');
+  document.getElementById('registerForm').style.display = 'block';
+  document.getElementById('roleSelector').style.display = 'none';
+  document.getElementById('workerFields').style.display = role === 'worker' ? 'block' : 'none';
+}
+async function submitRegistration() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const city = document.getElementById('regCity').value;
+  const skill = document.getElementById('regSkill')?.value;
+  const msg = document.getElementById('regMsg');
+  msg.className = 'form-msg';
+
+  if (!name || !email || !city) {
+    msg.textContent = 'Please fill all required fields.';
+    msg.classList.add('error');
+    return;
+  }
+
+  try {
+    const data = await apiFetch('/api/register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, phone, city, role: selectedRole, skill })
+    });
+    if (data.success) {
+      msg.textContent = `✅ Welcome ${name}! Account created successfully.`;
+      msg.classList.add('success');
+      showToast(`Welcome to KaamSetu, ${name}! 🎉`, 'success');
+      setTimeout(() => closeModal(), 2000);
+    } else {
+      msg.textContent = data.message || 'Registration failed.';
+      msg.classList.add('error');
+    }
+  } catch (e) {
+    msg.textContent = 'Server error. Make sure the Node.js server is running.';
+    msg.classList.add('error');
+  }
+}
+
+// ── TABS ──
+function switchTab(type) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.steps-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(`tab-${type}`).classList.add('active');
+}
+
+// ── TOAST ──
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── SCROLL ──
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── CITY PILLS ──
+document.querySelectorAll('.city-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('filterCity').value = this.textContent;
+    filterWorkers();
+    scrollToSection('workers');
+  });
+});
+
+// ── REVEAL ANIMATIONS ──
+function setupReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// Close modal on overlay click
+document.getElementById('registerModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
